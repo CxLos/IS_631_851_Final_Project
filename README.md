@@ -219,3 +219,75 @@ SELECT * FROM TITLE_UNAVAIL;
 
 ---
 
+## 4. Create the following sequences to be used for primary key values: 
+
+- Use a sequence to generate PKs for CUSTOMER_ID in CUSTOMERS table 
+  - Begin at 101 and increment by 1 ✅
+
+```sql
+CREATE SEQUENCE Customers_SEQ
+    MINVALUE 1
+    MAXVALUE 9999999999
+    INCREMENT BY 1
+    START WITH 101
+    NOCACHE
+    NOORDER
+    NOCYCLE;
+```
+
+- Use a sequence to generate PKs for TITLE_ID in MOVIES table 
+  - Begin at 1 and increment by 1 ✅
+
+```sql
+CREATE SEQUENCE Movies_SEQ
+    MINVALUE 1
+    MAXVALUE 9999999999
+    INCREMENT BY 1
+    START WITH 1
+    NOCACHE
+    NOORDER
+    NOCYCLE;
+```
+
+- Use a sequence to generate PKs for MEDIA_ID in MEDIA table 
+  - Begin at 92 and increment by 1 ✅
+
+```sql
+CREATE SEQUENCE Media_SEQ
+    MINVALUE 1
+    MAXVALUE 9999999999
+    INCREMENT BY 1
+    START WITH 92
+    NOCACHE
+    NOORDER
+    NOCYCLE;
+```
+
+- Use a sequence to generate PKs for ACTOR_ID in ACTOR table 
+  - Begin at 1001 and increment by 1 ✅
+
+```sql
+CREATE SEQUENCE Actors_SEQ
+    MINVALUE 1
+    MAXVALUE 9999999999
+    INCREMENT BY 1
+    START WITH 1001
+    NOCACHE
+    NOORDER
+    NOCYCLE;
+```
+
+- Run queries from the data dictionaries for the above sequences. ✅
+
+```sql
+SELECT SEQUENCE_NAME, MIN_VALUE, MAX_VALUE, INCREMENT_BY, LAST_NUMBER
+FROM USER_SEQUENCES
+WHERE SEQUENCE_NAME IN
+    ('CUSTOMERS_SEQ', 'MOVIES_SEQ', 'MEDIA_SEQ', 'ACTORS_SEQ');
+```
+
+### Check Sequence Output:
+
+![Check Sequence Output](./screenshots/image12.png)
+
+---
