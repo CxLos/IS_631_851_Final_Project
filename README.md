@@ -561,3 +561,24 @@ SELECT * FROM Star_Billings
 
 ---
 
+## 6. Create an index on the last_name column of the Customers table. 
+
+Run a query from the data dictionary for indexes showing this index. 
+
+```sql
+CREATE INDEX IDX_CUSTOMERS_LAST_NAME
+ON Customers (Last_Name);
+
+SELECT i.INDEX_NAME, i.TABLE_NAME, c.COLUMN_NAME
+FROM USER_INDEXES i
+JOIN USER_IND_COLUMNS c
+    ON c.INDEX_NAME = i.INDEX_NAME
+WHERE i.INDEX_NAME = 'IDX_CUSTOMERS_LAST_NAME';
+```
+
+### Output
+
+![Index](./screenshots/image19.png)
+
+---
+
