@@ -1,7 +1,7 @@
 
 # Final Project
 
-## Drop Tables
+### Drop Tables
 
 ```sql
 DROP TABLE IF EXISTS Customers;
