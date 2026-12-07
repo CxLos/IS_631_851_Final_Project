@@ -146,3 +146,48 @@ DESC Star_Billings
 ![DESC Star Billings](./screenshots/image6.png)
 
 ---
+
+## 2. Add the following integrity constraints: 
+
+- Create primary key (PK) and foreign key (FK) constraints as needed per ERD ✅
+
+- Create not null (NN) constraints where necessary as per ERD ✅
+
+- Create check constraint on rating field in movie table to limit rating values to 'G', 'PG', 'R', 'PG13' ✅
+
+- Create check constraint on category field in movie table to limit categories to 'DRAMA', 'COMEDY', 'ACTION', 'CHILD', 'SCIFI', 'DOCUMENTARY' ✅
+
+- Run queries from the data dictionaries for the above constraints. ✅
+
+### Check Constraints
+
+```sql
+SELECT table_name,
+       search_condition,
+       constraint_type,
+       constraint_name,
+       r_constraint_name
+FROM user_constraints
+WHERE table_name IN
+    ('CUSTOMERS', 'MOVIES', 'MEDIA',
+     'RENTAL_HISTORY', 'ACTORS', 'STAR_BILLINGS')
+ORDER BY table_name, constraint_type;
+```
+
+![Check constraints](./screenshots/image11.png)
+
+### Not Null Columns
+
+```sql
+SELECT table_name, column_name, nullable
+FROM user_tab_columns
+WHERE table_name IN
+    ('CUSTOMERS', 'MOVIES', 'MEDIA',
+     'RENTAL_HISTORY', 'ACTORS', 'STAR_BILLINGS')
+ORDER BY table_name, column_name;
+```
+
+![Not Null Columns](./screenshots/image9.png)
+
+---
+
