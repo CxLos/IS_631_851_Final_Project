@@ -291,3 +291,273 @@ WHERE SEQUENCE_NAME IN
 ![Check Sequence Output](./screenshots/image12.png)
 
 ---
+
+## 5. Add the data to the tables. Be sure to use the sequences for the PKs. 
+
+Run a SELECT * for each table. 
+
+### Inserting into Customers
+
+```sql
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Palombo', 'John', '716-555-2669', '123 Main St', 'Buffalo', 'NY', 'Palombo@ecc.edu', '716-555-1212');
+
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Smith', 'Alice', '716-555-0101', '45 Oak Ave', 'Buffalo', 'NY', 'asmith@example.com', '716-555-0102');
+
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Johnson', 'Marcus', '716-555-0201', '200 Pine Rd', 'Cheektowaga', 'NY', 'mj@example.com', '716-555-0202');
+
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Garcia', 'Elena', '716-555-0301', '88 Elm St', 'Tonawanda', 'NY', 'egarcia@example.com', '716-555-0302');
+
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Brown', 'Daniel', '716-555-0401', '310 Maple Dr', 'Niagara Falls', 'NY', 'dbrown@example.com', '716-555-0402');
+
+INSERT INTO Customers
+    (Customer_ID, Last_Name, First_Name, Home_Phone, Address, City, State, Email, Cell_Phone)
+VALUES
+    (Customers_SEQ.NEXTVAL, 'Lee', 'Sophia', '716-555-0501', '75 Birch Lane', 'Amherst', 'NY', 'slee@example.com', '716-555-0502');
+
+SELECT * FROM Customers
+```
+
+### Customer Data
+
+![Data](./screenshots/image13.png)
+
+### Inserting into Movies
+
+```sql
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'Remember the Titans',
+     'A newly appointed African-American coach leads a high-school football team toward the state championship.',
+     'PG', 'DRAMA', TO_DATE('29-SEP-2000', 'DD-MON-YYYY'));
+
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'Toy Story',
+     'A cowboy toy becomes jealous when a new space-ranger toy arrives and threatens his status.',
+     'G', 'CHILD', TO_DATE('22-NOV-1995', 'DD-MON-YYYY'));
+
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'The Matrix',
+     'A computer hacker discovers that reality is a simulation and joins a rebellion against its controllers.',
+     'R', 'ACTION', TO_DATE('31-MAR-1999', 'DD-MON-YYYY'));
+
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'Jurassic Park',
+     'A theme park filled with cloned dinosaurs turns into a dangerous fight for survival.',
+     'PG13', 'ACTION', TO_DATE('11-JUN-1993', 'DD-MON-YYYY'));
+
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'The Shawshank Redemption',
+     'Two imprisoned men form a lasting friendship while seeking hope and redemption.',
+     'R', 'DRAMA', TO_DATE('14-OCT-1994', 'DD-MON-YYYY'));
+
+INSERT INTO Movies
+    (Title_ID, Title, Description, Rating, Category, Release_Date)
+VALUES
+    (Movies_SEQ.NEXTVAL, 'March of the Penguins',
+     'A documentary follows emperor penguins during their difficult Antarctic breeding journey.',
+     'G', 'DOCUMENTARY', TO_DATE('24-JUN-2005', 'DD-MON-YYYY'));
+
+SELECT * FROM Movies
+```
+
+### Movies Data
+
+![Movies Data](./screenshots/image14.png)
+
+### Inserting into Media
+
+```sql
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 1);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 1);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 2);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 2);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 3);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 3);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 4);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 4);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 5);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 5);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'DVD', 6);
+
+INSERT INTO Media
+    (Media_ID, Format, Title_ID)
+VALUES
+    (Media_SEQ.NEXTVAL, 'VHS', 6);
+
+SELECT * FROM Media
+```
+
+### Media Data
+
+![Media Data](./screenshots/image15.png)
+
+### Inserting into Rental History
+
+```sql
+INSERT INTO Rental_History
+    (Media_ID, Rental_Date, Customer_ID, Return_Date)
+VALUES
+    (92, TO_DATE('19-SEP-2010', 'DD-MON-YYYY'), 101,
+     TO_DATE('20-SEP-2010', 'DD-MON-YYYY'));
+
+INSERT INTO Rental_History
+    (Media_ID, Rental_Date, Customer_ID, Return_Date)
+VALUES
+    (93, TO_DATE('21-SEP-2010', 'DD-MON-YYYY'), 102,
+     TO_DATE('23-SEP-2010', 'DD-MON-YYYY'));
+
+INSERT INTO Rental_History
+    (Media_ID, Rental_Date, Customer_ID, Return_Date)
+VALUES
+    (92, TO_DATE('25-SEP-2010', 'DD-MON-YYYY'), 103,
+     TO_DATE('27-SEP-2010', 'DD-MON-YYYY'));
+
+INSERT INTO Rental_History
+    (Media_ID, Rental_Date, Customer_ID, Return_Date)
+VALUES
+    (93, TO_DATE('28-SEP-2010', 'DD-MON-YYYY'), 104,
+     TO_DATE('30-SEP-2010', 'DD-MON-YYYY'));
+
+INSERT INTO Rental_History (Media_ID, Customer_ID, Return_Date)
+VALUES (92, 101, NULL);
+
+SELECT * FROM Rental_History
+```
+
+### Rental History Data
+
+![Rental History Data](./screenshots/image16.png)
+
+### Inserting into Actors
+
+```sql
+INSERT INTO Actors
+    (Actor_ID, Stage_Name, First_Name, Last_Name, Birth_Date)
+VALUES
+    (Actors_SEQ.NEXTVAL, 'Brad Pitt', 'William', 'Pitt',
+     TO_DATE('18-DEC-1963', 'DD-MON-YYYY'));
+
+INSERT INTO Actors
+    (Actor_ID, Stage_Name, First_Name, Last_Name, Birth_Date)
+VALUES
+    (Actors_SEQ.NEXTVAL, 'Tom Hanks', 'Thomas', 'Hanks',
+     TO_DATE('09-JUL-1956', 'DD-MON-YYYY'));
+
+INSERT INTO Actors
+    (Actor_ID, Stage_Name, First_Name, Last_Name, Birth_Date)
+VALUES
+    (Actors_SEQ.NEXTVAL, 'Julia Roberts', 'Julia', 'Roberts',
+     TO_DATE('28-OCT-1967', 'DD-MON-YYYY'));
+
+INSERT INTO Actors
+    (Actor_ID, Stage_Name, First_Name, Last_Name, Birth_Date)
+VALUES
+    (Actors_SEQ.NEXTVAL, 'Denzel Washington', 'Denzel', 'Washington',
+     TO_DATE('28-DEC-1954', 'DD-MON-YYYY'));
+
+SELECT * FROM Actors
+```
+
+### Actors Data
+
+![Actors Data](./screenshots/image17.png)
+
+### Inserting into Star Billings
+
+```sql
+INSERT INTO Star_Billings
+    (Actor_ID, Title_ID, Comments)
+VALUES
+    (1001, 2, 'Romantic Lead');
+
+INSERT INTO Star_Billings
+    (Actor_ID, Title_ID, Comments)
+VALUES
+    (1002, 1, 'Supporting Actor');
+
+INSERT INTO Star_Billings
+    (Actor_ID, Title_ID, Comments)
+VALUES
+    (1003, 3, 'Lead Actress');
+
+INSERT INTO Star_Billings
+    (Actor_ID, Title_ID, Comments)
+VALUES
+    (1004, 4, 'Lead Actor');
+
+SELECT * FROM Star_Billings
+```
+
+### Star Billings Data
+
+![Star Billings Data](./screenshots/image18.png)
+
+---
+
