@@ -1,12 +1,9 @@
 
 # Final Project
 
----
-
 ## Drop Tables
 
 ```sql
--- Drop Tables if they exist
 DROP TABLE IF EXISTS Customers;
 DROP TABLE IF EXISTS Movies;
 DROP TABLE IF EXISTS Media;
