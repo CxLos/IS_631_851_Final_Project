@@ -582,3 +582,28 @@ WHERE i.INDEX_NAME = 'IDX_CUSTOMERS_LAST_NAME';
 
 ---
 
+## 7. Create a synonym called TU for the TITLE_UNAVAIL view. 
+
+- Run query from the data dictionary for synonyms showing this synonym. 
+
+- Print a SELECT * from the synonym. 
+
+```sql
+CREATE SYNONYM TU FOR TITLE_UNAVAIL;
+
+SELECT SYNONYM_NAME, TABLE_NAME
+FROM USER_SYNONYMS
+WHERE SYNONYM_NAME = 'TU';
+
+SELECT * FROM TU;
+```
+
+### Confirm Synonym
+
+![Confirm Synonym](./screenshots/image20.png)
+
+### SELECT * FROM TU;
+
+![SELECT * FROM TU;](./screenshots/image22.png)
+
+---
