@@ -191,3 +191,31 @@ ORDER BY table_name, column_name;
 
 ---
 
+## 3. Create a view called TITLE_UNAVAIL to show the movie titles and media_id of the media not returned yet. The view should not allow any DML operations. 
+
+- Run a SELECT * for the view (after data has been added in later step) 
+
+```sql
+CREATE OR REPLACE VIEW TITLE_UNAVAIL AS
+
+SELECT DISTINCT
+    m.Title_ID,
+    mv.Title,
+    m.Media_ID
+FROM Media m
+JOIN Movies mv
+    ON mv.Title_ID = m.Title_ID
+JOIN Rental_History rh
+    ON rh.Media_ID = m.Media_ID
+WHERE rh.Return_Date IS NULL
+WITH READ ONLY;
+
+SELECT * FROM TITLE_UNAVAIL;
+```
+
+### TITLE_UNAVAIL Output:
+
+![TITLE_UNAVAIL Output](./screenshots/image21.png)
+
+---
+
